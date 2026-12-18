@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passeio 3D do estoque</title>
+<meta name="claude:search" content="Passeio virtual 3D interativo por dois ambientes de um estoque de telecom reorganizado: tour guiado com câmera andando pelas salas, etiquetas com linhas-guia explicando cada mudança, modo livre com mouse e WASD e vista aérea da planta. Parecido com um walkthrough de arquitetura em WebGL.">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--glass:rgba(22,24,28,.72);--line:rgba(255,255,255,.16);--ink:#f2f0ec;--soft:#b9b5ae;--brick:#e0553d;--blue:#3d8ee6;--ok:#4cc38a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#1b1d21;color:var(--ink);font:15px/1.45 "Schibsted Grotesk",system-ui,sans-serif}
+#cena{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none}
+svg#guias{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#cards{position:fixed;inset:0;pointer-events:none}
+.glass{background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:12px}
+header{position:fixed;top:12px;left:12px;right:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 10px}
+header h1{font-size:17px;margin:0 10px 0 4px;font-weight:700;white-space:nowrap}
+button{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 14px;cursor:pointer}
+button:hover{background:rgba(255,255,255,.16)}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button.on{background:var(--blue);border-color:var(--blue)}
+header .sep{flex:1}
+#etapa{position:fixed;top:76px;left:12px;max-width:min(420px,calc(100% - 24px));padding:12px 14px}
+#etapa b{display:block;font-size:20px;line-height:1.15}
+#etapa span{color:var(--soft);font-size:14px}
+footer{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:8px;max-width:calc(100% - 24px)}
+footer .nome{padding:0 10px;min-width:12em;text-align:center;font-weight:600}
+footer .nome small{display:block;color:var(--soft);font-weight:400;font-size:12px}
+#play{min-width:96px}
+#legenda{position:fixed;left:12px;bottom:14px;padding:10px 12px;font-size:13px;display:grid;gap:5px}
+#legenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+#ajuda{position:fixed;right:12px;bottom:14px;padding:10px 12px;font-size:12px;color:var(--soft);max-width:220px}
+.card{position:absolute;width:min(250px,40vw);padding:9px 11px;font-size:13px;line-height:1.35;pointer-events:none;transition:opacity .25s}
+.card b{display:block;font-size:14px;margin-bottom:2px}
+.card span{color:var(--soft)}
+.card.mini{width:auto;max-width:200px;padding:4px 8px;font-size:12px}
+.card.mini span{display:none}
+.card.mini b{font-size:12px;margin:0}
+#carga{position:fixed;inset:0;display:grid;place-items:center;background:#1b1d21;font-size:16px;color:var(--soft);text-align:center;padding:20px}
+#carga b{display:block;color:var(--ink);font-size:22px;margin-bottom:6px}
+@media(max-width:760px){#legenda,#ajuda{display:none}#etapa{top:auto;bottom:84px}header h1{display:none}footer .nome{min-width:8em}.card{width:min(190px,44vw);font-size:12px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="cena"></canvas>
+<svg id="guias"></svg>
+<div id="cards"></div>
+
+<header class="glass">
+  <h1>Passeio 3D do estoque</h1>
+  <button id="v_a1">Ambiente 1</button>
+  <button id="v_a2">Ambiente 2</button>
+  <button id="v_aerea">Visão aérea</button>
+  <span class="sep"></span>
+  <button id="todas">Mostrar todas as etiquetas</button>
+</header>
+
+<div id="etapa" class="glass"><b>Carregando</b><span></span></div>
+
+<footer class="glass">
+  <button id="ant" aria-label="Ponto anterior">Anterior</button>
+  <button id="play">Pausar</button>
+  <div class="nome" id="nome">-<small id="cont"></small></div>
+  <button id="prox" aria-label="Próximo ponto">Próximo</button>
+</footer>
+
+<div id="legenda" class="glass">
+  <div><i style="background:#4cc38a;opacity:.8"></i>Corredores livres</div>
+  <div><i style="background:#e0553d"></i>A · giro diário</div>
+  <div><i style="background:#e8a23a"></i>B · semanal</div>
+  <div><i style="background:#8a95a8"></i>C · reserva</div>
+  <div><i style="background:#f2c200"></i>D · devolução / recebimento</div>
+</div>
+<div id="ajuda" class="glass">Arraste para girar, role para zoom, botão direito para mover. W A S D andam. Mexer na câmera pausa o tour.</div>
+
+<div id="carga"><div><b>Passeio 3D do estoque</b><span id="cargatxt">Carregando o modelo…</span></div></div>
+
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+{
+// ---------- coordenadas: o modelo foi feito no Blender (x, y, z com z para cima); no Three.js y é para cima
+const B = (x, y, z) => new THREE.Vector3(x, z, -y);
+const $ = id => document.getElementById(id);
+
+// ---------- etiquetas (âncora em metros do projeto: x da passagem para a porta de madeira, y do fundo para a frente, z altura)
+const ETQ = {
+  mesas:    [[2.75, 0.32, 0.85], "6 mesas na parede do fundo", "Mesma quantidade de hoje. Tomada e rede numa canaleta só, sem fio no piso."],
+  cadeiras: [[2.75, 1.45, 0.02], "1,08 m livre atrás das cadeiras", "Quem passa não esbarra em quem está sentado."],
+  prat:     [[2.75, 0.30, 2.33], "Prateleiras sobre as mesas", "2 novas e 2 existentes, a 1,75 e 2,30 m: caixa leve e reserva."],
+  ilhaA:    [[2.48, 2.00, 1.50], "Ilha A · giro rápido (nova)", "6 módulos de 1,50 m: o que sai todo dia, a um passo da mesa e do balcão."],
+  balcao:   [[2.00, 3.66, 0.95], "Balcão da janela", "O técnico retira e devolve aqui. Atendimento em até 3 m, sem cruzar a sala."],
+  gav:      [[4.11, 3.72, 1.95], "Gaveteiro ao lado do balcão", "Conectores e peças pequenas na mão de quem atende."],
+  corBal:   [[1.40, 2.85, 0.02], "Corredor do balcão · 1,09 m", "A reposição passa por aqui, nunca pelo corredor das cadeiras."],
+  cruz:     [[4.31, 2.10, 0.02], "Cruzamento · 0,90 m", "Liga as duas metades sem passar atrás das mesas."],
+  degrau:   [[4.99, 1.20, 0.13], "Degrau de 12 cm sinalizado", "Faixa amarela antiderrapante na viga."],
+  dev:      [[0.51, 0.22, 1.95], "D · devolução", "Defeito e devolução separados, ao lado da passagem. Não voltam ao estoque bom sem triagem."],
+  ilhaB:    [[6.92, 2.13, 2.07], "Ilha B · estantes existentes", "4 estantes costas com costas: o que sai toda semana (CTO, splitter, cabo)."],
+  frente:   [[7.37, 3.72, 2.30], "Estantes da frente F1 a F5", "As 5 do fundo, reaproveitadas, para a reserva. As de 2,45 m ficam perto da porta."],
+  cor095:   [[8.70, 3.03, 0.14], "Corredor · 0,95 m", "Entre a Ilha B e as estantes da frente."],
+  ar:       [[0.12, 1.92, 2.65], "Ar 18.000 BTU sobre a porta", "Um em cada ponta do Ambiente 1, centralizados nas portas."],
+  porta:    [[0.05, 1.92, 1.20], "Passagem com porta e mola", "Fecha sozinha e segura o ar frio só no Ambiente 1."],
+  quadrado: [[-2.76, 0.14, 1.45], "E1 a E4 no quadrado (novas)", "4 estantes de 1,75 m embaixo das prateleiras de madeira. Os pallets saem do piso."],
+  ilhaC:    [[-2.93, 1.54, 2.10], "Ilha central I1 a I4 (nova)", "4 módulos de 2,40 m costas com costas: o meio da sala vira estoque."],
+  corFun:   [[-2.30, 0.74, -0.28], "Corredor dos fundos · 0,80 m", "Acesso às estantes E1 a E4 e à face de trás da ilha."],
+  corOes:   [[-4.23, 1.10, -0.28], "Corredor oeste · 0,77 m", "Acesso à limpeza e à ponta da ilha."],
+  corPri:   [[-2.80, 2.40, -0.28], "Corredor principal · 0,90 m", "Da passagem até a porta grande, sem nada no caminho."],
+  patamar:  [[-1.20, 1.90, -0.28], "Patamar livre · 1,56 m", "Quem desce os degraus não dá de frente com uma estante."],
+  rack:     [[-0.55, 0.22, 1.40], "Rack de carretéis (novo)", "6 carretéis girando no eixo, fora do chão."],
+  alcas:    [[-0.30, 1.00, 1.90], "Alças no varão", "Penduradas na parede da passagem, longe dos degraus."],
+  receb:    [[-2.50, 3.40, -0.28], "Recebimento demarcado", "Na porta grande. Conferir e guardar no mesmo dia; a área nunca vira depósito."],
+  perim:    [[-0.35, 3.30, 2.10], "E5 a E8 nas paredes livres", "Estantes de 2,40 m em toda parede que sobrou."],
+  altaPorta:[[-2.47, 3.66, 2.30], "Prateleira sobre a porta grande", "Reserva rara no alto, sem atrapalhar a porta."],
+  limpeza:  [[-4.84, 1.30, 1.65], "Limpeza separada", "Produtos químicos só na parede oeste, longe do material de telecom."],
+  extA2:    [[-3.65, 3.74, 0.60], "Extintores livres", "Com quadrado vermelho no piso. Nada pode ficar na frente."]
+};
+
+// ---------- paradas do tour (posição da câmera, para onde olha, etiquetas, pontos de passagem)
+const TOUR = [
+  { nome: "Entrada", sub: "Pela porta de madeira, Ambiente 1", txt: "A metade da porta guarda a reserva: Ilha B no meio e as 5 estantes da frente.",
+    cam: [9.35, 2.05, 1.72], alvo: [5.2, 3.05, 0.95], etq: ["ilhaB", "frente", "cor095", "degrau"] },
+  { nome: "Área das mesas", sub: "Ambiente 1", txt: "As 6 mesas ficam encostadas no fundo, com 1,08 m livre atrás das cadeiras.",
+    cam: [3.95, 3.05, 1.80], alvo: [2.4, 0.3, 0.85], etq: ["mesas", "cadeiras", "prat"],
+    via: [[8.4, 3.05, 1.75], [5.6, 3.05, 1.75]] },
+  { nome: "Estoque inteligente", sub: "Ambiente 1", txt: "O giro rápido fica entre a mesa e a janela. Quem atende anda no máximo 3 m.",
+    cam: [4.45, 3.30, 1.85], alvo: [1.9, 2.1, 0.8], etq: ["ilhaA", "balcao", "gav", "corBal", "cruz"] },
+  { nome: "Passagem", sub: "Entre os ambientes", txt: "Devolução logo na entrada e porta com mola para segurar o ar frio.",
+    cam: [2.75, 1.05, 1.75], alvo: [0.0, 1.70, 1.25], etq: ["dev", "porta", "ar"] },
+  { nome: "Corredores do Ambiente 2", sub: "Ambiente 2 (piso 30 cm mais baixo)", txt: "Nada solto no chão: corredores de 0,77 a 0,90 m e um patamar livre na frente dos degraus.",
+    cam: [-0.75, 1.92, 1.38], alvo: [-4.2, 2.2, 0.45], etq: ["corPri", "corOes", "patamar", "ilhaC", "perim"],
+    via: [[0.7, 1.92, 1.62], [-0.45, 1.92, 1.42]] },
+  { nome: "Estante do quadrado", sub: "Ambiente 2, parede do fundo", txt: "As estantes E1 a E4 ocupam o quadrado que você marcou, embaixo das prateleiras de madeira.",
+    cam: [-1.05, 0.80, 1.30], alvo: [-3.3, 0.15, 0.65], etq: ["quadrado", "corFun", "rack", "alcas"] },
+  { nome: "Recebimento", sub: "Ambiente 2, porta grande", txt: "A mercadoria entra pela porta grande, é conferida na área amarela e guardada no mesmo dia.",
+    cam: [-1.15, 0.75, 1.40], alvo: [-2.7, 3.7, 0.6], etq: ["receb", "altaPorta", "extA2", "limpeza"] },
+  { nome: "Visão aérea geral", sub: "Os dois ambientes", txt: "Prateleira: de uns 97 m para uns 202 m. O Ambiente 1 atende, o Ambiente 2 guarda a reserva.",
+    cam: [2.3, -2.2, 13.5], alvo: [2.3, 2.0, -0.2], etq: ["ilhaA", "mesas", "ilhaB", "quadrado", "ilhaC", "receb"], alto: true }
+];
+const VISTAS = {
+  v_a1: { nome: "Ambiente 1 de cima", sub: "9,80 × 3,94 m", txt: "Mesas no fundo, Ilha A de giro rápido na metade da janela, reserva na metade da porta.",
+    cam: [4.9, -1.6, 8.6], alvo: [4.9, 2.0, 0], etq: ["mesas", "ilhaA", "balcao", "dev", "ilhaB", "frente"], alto: true },
+  v_a2: { nome: "Ambiente 2 de cima", sub: "4,90 × 4,00 m", txt: "12 estantes novas: o quadrado, a ilha central e as paredes livres. De uns 24 m para uns 95 m de prateleira.",
+    cam: [-2.6, -1.4, 7.6], alvo: [-2.6, 2.0, -0.3], etq: ["quadrado", "ilhaC", "corPri", "rack", "receb", "perim"], alto: true },
+  v_aerea: TOUR[TOUR.length - 1]
+};
+
+// ---------- cena
+const canvas = $("cena");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x2a2d33);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+
+const camera = new THREE.PerspectiveCamera(62, 1, 0.05, 200);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.maxPolarAngle = Math.PI * 0.95;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8c8478, 1.25));
+const sol = new THREE.DirectionalLight(0xfff4e6, 1.5);
+sol.position.copy(B(6, -5, 14));
+sol.target.position.copy(B(2.4, 2, 0));
+sol.castShadow = true;
+sol.shadow.mapSize.set(2048, 2048);
+Object.assign(sol.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 40 });
+sol.shadow.bias = -0.0004;
+sol.shadow.normalBias = 0.02;
+scene.add(sol, sol.target);
+
+// grade de 50 cm, corredores e zonas ABC no piso
+function texGrade() {
+  const c = document.createElement("canvas"); c.width = c.height = 64;
+  const g = c.getContext("2d");
+  g.strokeStyle = "rgba(40,40,40,0.55)"; g.lineWidth = 2;
+  g.strokeRect(0, 0, 64, 64);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 4;
+  return t;
+}
+const grade = texGrade();
+function plano(x0, x1, y0, y1, z, mat) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, y1 - y0), mat);
+  m.rotation.x = -Math.PI / 2;
+  m.position.copy(B((x0 + x1) / 2, (y0 + y1) / 2, z));
+  m.renderOrder = 2;
+  scene.add(m);
+  return m;
+}
+function gradePiso(x0, x1, y0, y1, z) {
+  const t = grade.clone(); t.needsUpdate = true;
+  t.repeat.set((x1 - x0) / 0.5, (y1 - y0) / 0.5);
+  plano(x0, x1, y0, y1, z + 0.004, new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, opacity: 0.3 }));
+}
+gradePiso(0, 4.76, 0, 3.94, 0);
+gradePiso(4.96, 9.8, 0, 3.94, 0.12);
+gradePiso(-5.05, -0.15, -0.06, 3.94, -0.3);
+const matCor = new THREE.MeshBasicMaterial({ color: 0x4cc38a, transparent: true, opacity: 0.32, depthWrite: false });
+const corredores = [
+  [0.40, 3.86, 2.32, 3.38, 0], [3.88, 4.74, 0.64, 3.50, 0], [1.0, 4.5, 0.64, 1.68, 0],
+  [4.98, 5.98, 0.64, 3.50, 0.12], [5.10, 9.40, 2.58, 3.49, 0.12], [5.10, 8.60, 0.64, 1.68, 0.12],
+  [-4.60, -0.92, 0.36, 1.12, -0.3], [-4.60, -3.87, 0.36, 3.0, -0.3], [-4.60, -0.57, 1.96, 2.82, -0.3], [-1.99, -0.57, 1.14, 1.94, -0.3]
+];
+for (const [a, b, c, d, z] of corredores) plano(a, b, c, d, z + 0.008, matCor);
+const zona = (cor, op = 0.45) => new THREE.MeshBasicMaterial({ color: cor, transparent: true, opacity: op, depthWrite: false });
+plano(1.04, 3.92, 1.64, 2.36, 0.008, zona(0xe0553d));     // Ilha A
+plano(3.60, 4.62, 3.45, 3.94, 0.008, zona(0xe0553d));     // gaveteiro
+plano(5.94, 7.90, 1.64, 2.62, 0.128, zona(0xe8a23a));     // Ilha B
+plano(5.00, 9.74, 3.45, 3.94, 0.128, zona(0x8a95a8));     // frente
+plano(0.0, 1.03, 0.0, 0.49, 0.008, zona(0xf2c200));       // devolução
+
+// ---------- texturas (as mesmas do Blender), projetadas pela posição no mundo: o modelo não tem UV
+function canvasTex(n, desenhar) {
+  const c = document.createElement("canvas"); c.width = c.height = n;
+  desenhar(c.getContext("2d"), n);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
+  return t;
+}
+const hex = h => [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+function ruidoTileavel(n, oit, seed) {
+  // ruído de valor que fecha nas bordas (repete sem emenda)
+  let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const out = new Float32Array(n * n);
+  let amp = 1, soma = 0;
+  for (let o = 0; o < oit; o++) {
+    const g = 4 << o, grid = Array.from({ length: g * g }, rnd);
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const fx = x / n * g, fy = y / n * g, x0 = Math.floor(fx), y0 = Math.floor(fy);
+      const tx = fx - x0, ty = fy - y0, sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty);
+      const v = (i, j) => grid[((j % g) * g) + (i % g)];
+      const a = v(x0, y0) + (v(x0 + 1, y0) - v(x0, y0)) * sx, b = v(x0, y0 + 1) + (v(x0 + 1, y0 + 1) - v(x0, y0 + 1)) * sx;
+      out[y * n + x] += (a + (b - a) * sy) * amp;
+    }
+    soma += amp; amp *= 0.5;
+  }
+  for (let i = 0; i < out.length; i++) out[i] /= soma;
+  return out;
+}
+function texRuido(h1, h2, oit = 4, seed = 7, contraste = 2.2) {
+  return canvasTex(256, (g, n) => {
+    const r = ruidoTileavel(n, oit, seed), a = hex(h1), b = hex(h2);
+    const img = g.createImageData(n, n);
+    for (let i = 0; i < n * n; i++) {
+      const t = Math.min(1, Math.max(0, (r[i] - 0.5) * contraste + 0.5));
+      for (let k = 0; k < 3; k++) img.data[i * 4 + k] = a[k] + (b[k] - a[k]) * t;
+      img.data[i * 4 + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+  });
+}
+function texMadeira(h1, h2, seed = 3) {
+  return canvasTex(256, (g, n) => {
+    const r = ruidoTileavel(n, 3, seed), a = hex(h1), b = hex(h2);
+    const img = g.createImageData(n, n);
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const i = y * n + x;
+      const t = 0.5 + 0.5 * Math.sin((y / n * 14 + r[i] * 5) * Math.PI * 2);
+      const tt = Math.pow(t, 2.2);
+      for (let k = 0; k < 3; k++) img.data[i * 4 + k] = a[k] + (b[k] - a[k]) * tt;
+      img.data[i * 4 + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+  });
+}
+const texFurado = canvasTex(64, (g, n) => {
+  g.fillStyle = "#b7bbbf"; g.fillRect(0, 0, n, n);
+  g.fillStyle = "#5d6064"; g.beginPath(); g.roundRect(n * 0.3, n * 0.3, n * 0.4, n * 0.22, n * 0.1); g.fill();
+});
+const texTela = (cor, fio) => canvasTex(64, (g, n) => {
+  g.clearRect(0, 0, n, n); g.fillStyle = cor;
+  g.fillRect(0, 0, n, n * fio); g.fillRect(0, 0, n * fio, n);
+});
+const carregadorImg = new THREE.TextureLoader();
+const imgTex = arq => { const t = carregadorImg.load(arq); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; };
+// nome do material no Blender -> [textura, metros por repetição]
+const TEX = {
+  "Piso ceramico Amb1": [imgTex("piso_ambiente1.jpg"), 0.90],
+  "Piso ceramico Amb2": [imgTex("piso_ambiente2.jpg"), 0.90],
+  "Laje de isopor": [imgTex("laje_isopor.jpg"), 0.30],
+  "Parede verde": [texRuido("a8c493", "c2deac", 5, 11, 1.6), 2.2],
+  "Madeira pinus": [texMadeira("e7b77d", "c48a4f", 3), 0.9],
+  "Porta madeira": [texMadeira("a5622e", "8a4a20", 5), 1.1],
+  "Mesa madeira clara": [texMadeira("e2c79c", "c9a774", 9), 1.2],
+  "Papelao": [texRuido("c49a6c", "b2864f", 4, 21), 0.45],
+  "Papelao claro": [texRuido("d8b88e", "c6a273", 4, 22), 0.45],
+  "Vigota de concreto": [texRuido("8e8c86", "a3a19b", 4, 31), 0.8],
+  "Concreto externo": [texRuido("9c9a94", "858379", 5, 32), 2.0],
+  "Bancada de concreto pintada": [texRuido("e6e4de", "d3d0c8", 4, 33), 1.0],
+  "Grama": [texRuido("5d7a3a", "48612b", 5, 34), 2.0],
+  "Aco cantoneira perfurada": [texFurado, 0.04],
+  "Aco galvanizado": [texRuido("aeb2b6", "c2c6ca", 3, 41, 1.4), 0.6],
+  "Tela preta (porta grande)": [texTela("#202224", 0.30), 1 / 32],
+  "Grade do ventilador": [texTela("#141414", 0.20), 1 / 40]
+};
+function triplanar(m, escala) {
+  m.onBeforeCompile = sh => {
+    sh.uniforms.triEsc = { value: escala };
+    sh.vertexShader = sh.vertexShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vWPos;\nvarying vec3 vWNor;")
+      .replace("#include <fog_vertex>", "#include <fog_vertex>\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvWNor = normalize(mat3(modelMatrix) * objectNormal);");
+    sh.fragmentShader = sh.fragmentShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vWPos;\nvarying vec3 vWNor;\nuniform float triEsc;")
+      .replace("#include <map_fragment>", `
+        vec3 bw = pow(abs(normalize(vWNor)), vec3(4.0)); bw /= (bw.x + bw.y + bw.z);
+        vec4 tri = texture2D(map, vWPos.zy / triEsc) * bw.x + texture2D(map, vWPos.xz / triEsc) * bw.y + texture2D(map, vWPos.xy / triEsc) * bw.z;
+        diffuseColor *= tri;`);
+  };
+  m.customProgramCacheKey = () => "tri" + escala;
+}
+function aplicarTextura(m) {
+  const t = TEX[m.name];
+  if (!t || m.userData.tex) return;
+  m.userData.tex = true;
+  m.map = t[0];
+  m.color.set(0xffffff);
+  if (/Tela|Grade/.test(m.name)) { m.transparent = false; m.alphaTest = 0.5; m.side = THREE.DoubleSide; }
+  triplanar(m, t[1]);
+  m.needsUpdate = true;
+}
+
+// ---------- modelo
+const nos = { lajes: [], porta: null };
+async function carregar() {
+  const r = await fetch("estoque.glb");
+  if (!r.ok) throw new Error("não achei o arquivo do modelo (" + r.status + ")");
+  const total = +r.headers.get("Content-Length") || 3.2e6;
+  const leitor = r.body.getReader();
+  const partes = []; let lido = 0;
+  for (;;) {
+    const { done, value } = await leitor.read();
+    if (done) break;
+    partes.push(value); lido += value.length;
+    $("cargatxt").textContent = `Carregando o modelo… ${(lido / 1e6).toFixed(1).replace(".", ",")} de ${(total / 1e6).toFixed(1).replace(".", ",")} MB`;
+  }
+  const buf = new Uint8Array(lido); let p = 0;
+  for (const q of partes) { buf.set(q, p); p += q.length; }
+  const gltf = await new GLTFLoader().parseAsync(buf.buffer, "");
+  gltf.scene.traverse(o => {
+    if (!o.isMesh) return;
+    const nome = o.name || o.parent?.name || "";
+    const laje = /^Laje_/.test(nome) || /^Laje_/.test(o.parent?.name || "");
+    o.castShadow = !laje && !/Chao_externo|Grama/.test(nome);
+    o.receiveShadow = true;
+    if (laje) nos.lajes.push(o);
+    if (/Porta_passagem/.test(nome) || /Porta_passagem/.test(o.parent?.name || "")) (nos.portaPecas ??= []).push(o);
+    for (const m of [].concat(o.material)) {
+      if (m.metalness > 0.3) m.metalness = 0.3;
+      aplicarTextura(m);
+    }
+  });
+  scene.add(gltf.scene);
+}
+
+// ---------- etiquetas (cartões + linhas-guia em SVG)
+const svg = $("guias"), cards = $("cards");
+const NS = "http://www.w3.org/2000/svg";
+const elementos = {};
+for (const [id, [p, tit, txt]] of Object.entries(ETQ)) {
+  const card = document.createElement("div");
+  card.className = "card glass"; card.style.opacity = 0;
+  const b = document.createElement("b"); b.textContent = tit;
+  const s = document.createElement("span"); s.textContent = txt;
+  card.append(b, s); cards.append(card);
+  const linha = document.createElementNS(NS, "line");
+  linha.setAttribute("stroke", "#ffffff"); linha.setAttribute("stroke-width", "1.3"); linha.setAttribute("opacity", "0.85");
+  const ponto = document.createElementNS(NS, "circle");
+  ponto.setAttribute("r", "5"); ponto.setAttribute("fill", "#e0553d"); ponto.setAttribute("stroke", "#fff"); ponto.setAttribute("stroke-width", "2");
+  svg.append(linha, ponto);
+  elementos[id] = { pos: B(...p), card, linha, ponto };
+}
+let ativas = [], todas = false;
+const v = new THREE.Vector3();
+function desenharEtiquetas() {
+  const W = innerWidth, H = innerHeight;
+  const ids = todas ? Object.keys(ETQ) : ativas;
+  const vis = [];
+  for (const [id, e] of Object.entries(elementos)) {
+    v.copy(e.pos).project(camera);
+    const dentro = ids.includes(id) && v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05 && !animando;
+    if (!dentro) { e.card.style.opacity = 0; e.linha.style.display = e.ponto.style.display = "none"; continue; }
+    vis.push({ id, e, x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H });
+  }
+  if (todas) {
+    for (const o of vis) {
+      o.e.card.classList.add("mini");
+      const w = o.e.card.offsetWidth;
+      const cx = Math.min(W - w - 8, Math.max(8, o.x + 14)), cy = Math.max(70, o.y - 34);
+      colocar(o, cx, cy, cx, cy + 12);
+    }
+    return;
+  }
+  const topo = innerWidth < 760 ? 70 : 150, base = innerWidth < 760 ? H - 170 : H - 90;
+  for (const lado of [0, 1]) {
+    const col = vis.filter(o => (o.x >= W / 2) === !!lado).sort((a, b) => a.y - b.y);
+    const passo = (base - topo) / Math.max(col.length, 1);
+    col.forEach((o, i) => {
+      o.e.card.classList.remove("mini");
+      const w = o.e.card.offsetWidth, h = o.e.card.offsetHeight;
+      const cy = topo + passo * i + Math.max(0, (passo - h) / 2);
+      const cx = lado ? W - w - 14 : 14;
+      colocar(o, cx, cy, lado ? cx : cx + w, cy + h / 2);
+    });
+  }
+}
+function colocar(o, cx, cy, lx, ly) {
+  o.e.card.style.left = cx + "px"; o.e.card.style.top = cy + "px"; o.e.card.style.opacity = 1;
+  o.e.linha.style.display = o.e.ponto.style.display = "";
+  o.e.linha.setAttribute("x1", o.x); o.e.linha.setAttribute("y1", o.y);
+  o.e.linha.setAttribute("x2", lx); o.e.linha.setAttribute("y2", ly);
+  o.e.ponto.setAttribute("cx", o.x); o.e.ponto.setAttribute("cy", o.y);
+}
+
+// ---------- câmera: ir até uma parada com suavização, passando pelos pontos de passagem
+let animando = false, anim = null, idx = 0, tocando = true, espera = 0, altoAtual = false;
+const ease = t => t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+function irPara(p, instantaneo = false) {
+  ativas = p.etq;
+  $("etapa").innerHTML = "";
+  const b = document.createElement("b"); b.textContent = p.nome;
+  const s = document.createElement("span"); s.textContent = p.txt;
+  $("etapa").append(b, s);
+  const destino = B(...p.cam), alvo = B(...p.alvo);
+  if (instantaneo) { camera.position.copy(destino); controls.target.copy(alvo); altoAtual = !!p.alto; return; }
+  const pts = [camera.position.clone(), ...(p.via || []).map(q => B(...q)), destino];
+  const curva = pts.length > 2 ? new THREE.CatmullRomCurve3(pts, false, "centripetal") : null;
+  const dist = curva ? curva.getLength() : pts[0].distanceTo(destino);
+  anim = { t: 0, dur: Math.min(5.5, Math.max(2.2, dist / 2.2)), curva, de: pts[0], para: destino, alvoDe: controls.target.clone(), alvoPara: alvo, alto: !!p.alto };
+  animando = true;
+}
+function atualizarRodape() {
+  const p = TOUR[idx];
+  $("nome").firstChild.textContent = p.nome;
+  $("cont").textContent = `${idx + 1} de ${TOUR.length} · ${p.sub}`;
+  $("play").textContent = tocando ? "Pausar" : "Tocar";
+}
+function etapa(i) { idx = (i + TOUR.length) % TOUR.length; espera = 0; irPara(TOUR[idx]); atualizarRodape(); }
+
+$("prox").onclick = () => etapa(idx + 1);
+$("ant").onclick = () => etapa(idx - 1);
+$("play").onclick = () => { tocando = !tocando; espera = 0; atualizarRodape(); };
+for (const id of ["v_a1", "v_a2", "v_aerea"]) $(id).onclick = () => {
+  tocando = false; atualizarRodape();
+  if (id === "v_aerea") idx = TOUR.length - 1, atualizarRodape();
+  irPara(VISTAS[id]);
+};
+$("todas").onclick = () => { todas = !todas; $("todas").classList.toggle("on", todas); $("todas").textContent = todas ? "Ocultar etiquetas extras" : "Mostrar todas as etiquetas"; };
+controls.addEventListener("start", () => { if (animando) animando = false; if (tocando) { tocando = false; atualizarRodape(); } });
+
+// WASD
+const teclas = new Set();
+addEventListener("keydown", e => {
+  if (e.target.closest?.("button") && e.key === " ") return;
+  const k = e.key.toLowerCase();
+  if ("wasd".includes(k) && k.length === 1) { teclas.add(k); if (tocando) { tocando = false; atualizarRodape(); } animando = false; }
+  if (e.key === "ArrowRight") etapa(idx + 1);
+  if (e.key === "ArrowLeft") etapa(idx - 1);
+});
+addEventListener("keyup", e => teclas.delete(e.key.toLowerCase()));
+const frente = new THREE.Vector3(), lado = new THREE.Vector3();
+function andar(dt) {
+  if (!teclas.size) return;
+  camera.getWorldDirection(frente); frente.y = 0; frente.normalize();
+  lado.crossVectors(frente, camera.up).normalize();
+  const d = new THREE.Vector3();
+  if (teclas.has("w")) d.add(frente);
+  if (teclas.has("s")) d.sub(frente);
+  if (teclas.has("d")) d.add(lado);
+  if (teclas.has("a")) d.sub(lado);
+  d.normalize().multiplyScalar(2.2 * dt);
+  camera.position.add(d); controls.target.add(d);
+}
+
+// ---------- laço
+function tamanho() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+}
+addEventListener("resize", tamanho);
+const relogio = new THREE.Clock();
+const portaDentro = B(0, 1.92, 1);
+function laco() {
+  const dt = Math.min(relogio.getDelta(), 0.05);
+  if (animando && anim) {
+    anim.t += dt / anim.dur;
+    const k = ease(Math.min(anim.t, 1));
+    if (anim.curva) camera.position.copy(anim.curva.getPoint(k)); else camera.position.lerpVectors(anim.de, anim.para, k);
+    controls.target.lerpVectors(anim.alvoDe, anim.alvoPara, k);
+    if (anim.t >= 1) { animando = false; altoAtual = anim.alto; espera = 0; }
+  } else if (tocando) {
+    espera += dt;
+    if (espera > 7) etapa(idx + 1);
+  }
+  andar(dt);
+  controls.update();
+  // teto some quando a câmera está acima dele; a porta da passagem some quando a câmera atravessa
+  const acima = camera.position.y > 3.5;
+  for (const l of nos.lajes) l.visible = !acima;
+  const pertoPorta = Math.abs(camera.position.x - portaDentro.x) < 0.9 && Math.abs(camera.position.z - portaDentro.z) < 0.6;
+  for (const pp of nos.portaPecas || []) pp.visible = !pertoPorta;
+  renderer.render(scene, camera);
+  desenharEtiquetas();
+  requestAnimationFrame(laco);
+}
+
+tamanho();
+irPara(TOUR[0], true);
+atualizarRodape();
+carregar().then(() => {
+  $("carga").remove();
+  relogio.getDelta();
+  laco();
+}).catch(err => {
+  $("cargatxt").textContent = "Não consegui abrir o modelo 3D: " + err.message;
+});
+}
+</script>
+</body>
+</html>

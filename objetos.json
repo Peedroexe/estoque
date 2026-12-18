@@ -1,0 +1,1783 @@
+{
+"A2_Estante_1": {
+"grupo": "Estantes e prateleiras",
+"min": [
+-5.052,
+0.39,
+-0.3
+],
+"max": [
+-4.62,
+1.31,
+1.65
+]
+},
+"A2_Estante_1_itens": {
+"grupo": "Itens",
+"min": [
+-5.03,
+0.43,
+-0.218
+],
+"max": [
+-4.66,
+1.3,
+1.862
+]
+},
+"A2_Estante_2": {
+"grupo": "Estantes e prateleiras",
+"min": [
+-5.052,
+1.32,
+-0.3
+],
+"max": [
+-4.62,
+2.24,
+1.65
+]
+},
+"A2_Estante_2_itens": {
+"grupo": "Itens",
+"min": [
+-5.0,
+1.36,
+-0.218
+],
+"max": [
+-4.667,
+2.23,
+1.862
+]
+},
+"Ar_cond_1_18000BTU": {
+"grupo": "Moveis e objetos",
+"min": [
+0.0,
+1.42,
+2.475
+],
+"max": [
+0.23,
+3.94,
+2.803
+]
+},
+"Ar_cond_2_18000BTU": {
+"grupo": "Moveis e objetos",
+"min": [
+9.57,
+1.47,
+2.495
+],
+"max": [
+9.8,
+3.94,
+2.823
+]
+},
+"Arquivo_4_gavetas": {
+"grupo": "Moveis e objetos",
+"min": [
+9.15,
+0.1,
+0.12
+],
+"max": [
+9.8,
+0.57,
+1.45
+]
+},
+"Bancada_janela": {
+"grupo": "Moveis e objetos",
+"min": [
+0.4,
+3.39,
+0.0
+],
+"max": [
+3.63,
+4.36,
+1.22
+]
+},
+"Batente_porta_grande_A2": {
+"grupo": "Sala",
+"min": [
+-3.29,
+3.94,
+-0.3
+],
+"max": [
+-1.77,
+4.09,
+1.8
+]
+},
+"Cadeira_1": {
+"grupo": "Moveis e objetos",
+"min": [
+1.248,
+0.752,
+0.0
+],
+"max": [
+1.809,
+1.328,
+0.94
+]
+},
+"Cadeira_2": {
+"grupo": "Moveis e objetos",
+"min": [
+2.448,
+0.752,
+0.0
+],
+"max": [
+3.01,
+1.328,
+0.94
+]
+},
+"Cadeira_3": {
+"grupo": "Moveis e objetos",
+"min": [
+3.648,
+0.752,
+0.0
+],
+"max": [
+4.209,
+1.328,
+0.94
+]
+},
+"Cadeira_4": {
+"grupo": "Moveis e objetos",
+"min": [
+5.348,
+0.752,
+0.12
+],
+"max": [
+5.91,
+1.328,
+1.06
+]
+},
+"Cadeira_5": {
+"grupo": "Moveis e objetos",
+"min": [
+6.548,
+0.752,
+0.12
+],
+"max": [
+7.109,
+1.328,
+1.06
+]
+},
+"Cadeira_6": {
+"grupo": "Moveis e objetos",
+"min": [
+7.748,
+0.752,
+0.12
+],
+"max": [
+8.309,
+1.328,
+1.06
+]
+},
+"Caixas_papel_A4": {
+"grupo": "Itens",
+"min": [
+9.48,
+0.64,
+0.12
+],
+"max": [
+9.78,
+1.08,
+1.11
+]
+},
+"Calcada_frente": {
+"grupo": "Externo",
+"min": [
+-6.4,
+-0.21,
+-0.4
+],
+"max": [
+10.1,
+5.29,
+-0.27
+]
+},
+"Chao_externo": {
+"grupo": "Externo",
+"min": [
+-16.0,
+-9.0,
+-0.46
+],
+"max": [
+18.0,
+19.0,
+-0.4
+]
+},
+"Condensadora_1_18000BTU": {
+"grupo": "Externo",
+"min": [
+0.0,
+4.09,
+2.275
+],
+"max": [
+0.88,
+4.53,
+2.95
+]
+},
+"Condensadora_2_18000BTU": {
+"grupo": "Externo",
+"min": [
+8.92,
+4.09,
+2.275
+],
+"max": [
+9.8,
+4.53,
+2.95
+]
+},
+"Degrauzinho_Amb1": {
+"grupo": "Sala",
+"min": [
+4.756,
+0.0,
+-0.01
+],
+"max": [
+4.76,
+3.94,
+0.12
+]
+},
+"Escada_A1": {
+"grupo": "Moveis e objetos",
+"min": [
+9.326,
+1.075,
+0.113
+],
+"max": [
+9.94,
+1.525,
+1.877
+]
+},
+"Estante_F10_alta": {
+"grupo": "Estantes e prateleiras",
+"min": [
+8.77,
+3.51,
+0.12
+],
+"max": [
+9.69,
+3.942,
+2.57
+]
+},
+"Estante_F10_alta_itens": {
+"grupo": "Itens",
+"min": [
+8.808,
+3.537,
+0.202
+],
+"max": [
+9.675,
+3.911,
+2.692
+]
+},
+"Estante_F1_devolucao": {
+"grupo": "Estantes e prateleiras",
+"min": [
+0.05,
+-0.002,
+0.0
+],
+"max": [
+0.97,
+0.43,
+1.95
+]
+},
+"Estante_F1_devolucao_itens": {
+"grupo": "Itens",
+"min": [
+0.114,
+0.02,
+0.082
+],
+"max": [
+0.93,
+0.432,
+1.672
+]
+},
+"Estante_F2_ilha": {
+"grupo": "Estantes e prateleiras",
+"min": [
+6.0,
+1.7,
+0.12
+],
+"max": [
+6.92,
+2.132,
+2.07
+]
+},
+"Estante_F2_ilha_itens": {
+"grupo": "Itens",
+"min": [
+6.04,
+1.732,
+0.202
+],
+"max": [
+6.88,
+2.11,
+2.212
+]
+},
+"Estante_F3_ilha": {
+"grupo": "Estantes e prateleiras",
+"min": [
+6.92,
+1.7,
+0.12
+],
+"max": [
+7.84,
+2.132,
+2.07
+]
+},
+"Estante_F3_ilha_itens": {
+"grupo": "Itens",
+"min": [
+6.96,
+1.74,
+0.202
+],
+"max": [
+7.8,
+2.11,
+2.212
+]
+},
+"Estante_F5_ilha": {
+"grupo": "Estantes e prateleiras",
+"min": [
+6.0,
+2.128,
+0.12
+],
+"max": [
+6.92,
+2.56,
+2.07
+]
+},
+"Estante_F5_ilha_itens": {
+"grupo": "Itens",
+"min": [
+6.005,
+2.159,
+0.202
+],
+"max": [
+6.882,
+2.521,
+2.192
+]
+},
+"Estante_F6": {
+"grupo": "Estantes e prateleiras",
+"min": [
+5.05,
+3.51,
+0.12
+],
+"max": [
+5.97,
+3.942,
+2.07
+]
+},
+"Estante_F6_itens": {
+"grupo": "Itens",
+"min": [
+5.09,
+3.547,
+0.202
+],
+"max": [
+5.895,
+3.89,
+2.212
+]
+},
+"Estante_F7": {
+"grupo": "Estantes e prateleiras",
+"min": [
+5.98,
+3.51,
+0.12
+],
+"max": [
+6.9,
+3.942,
+2.07
+]
+},
+"Estante_F7_itens": {
+"grupo": "Itens",
+"min": [
+6.009,
+3.545,
+0.202
+],
+"max": [
+6.85,
+3.91,
+2.342
+]
+},
+"Estante_F8": {
+"grupo": "Estantes e prateleiras",
+"min": [
+6.91,
+3.51,
+0.12
+],
+"max": [
+7.83,
+3.942,
+2.07
+]
+},
+"Estante_F8_itens": {
+"grupo": "Itens",
+"min": [
+6.95,
+3.537,
+0.202
+],
+"max": [
+7.755,
+3.89,
+2.342
+]
+},
+"Estante_F9_alta": {
+"grupo": "Estantes e prateleiras",
+"min": [
+7.84,
+3.51,
+0.12
+],
+"max": [
+8.76,
+3.942,
+2.57
+]
+},
+"Estante_F9_alta_itens": {
+"grupo": "Itens",
+"min": [
+7.88,
+3.537,
+0.202
+],
+"max": [
+8.72,
+3.89,
+2.672
+]
+},
+"Estante_N1_ilha": {
+"grupo": "Estantes e prateleiras",
+"min": [
+6.92,
+2.128,
+0.12
+],
+"max": [
+7.84,
+2.56,
+2.07
+]
+},
+"Estante_N1_ilha_itens": {
+"grupo": "Itens",
+"min": [
+6.995,
+2.16,
+0.202
+],
+"max": [
+7.8,
+2.523,
+2.212
+]
+},
+"Extintor_A1": {
+"grupo": "Moveis e objetos",
+"min": [
+9.46,
+2.601,
+0.119
+],
+"max": [
+9.716,
+2.839,
+0.83
+]
+},
+"Extintor_A2_1": {
+"grupo": "Moveis e objetos",
+"min": [
+-3.78,
+3.621,
+-0.301
+],
+"max": [
+-3.524,
+3.859,
+0.41
+]
+},
+"Extintor_A2_2": {
+"grupo": "Moveis e objetos",
+"min": [
+-0.43,
+2.521,
+-0.301
+],
+"max": [
+-0.174,
+2.759,
+0.41
+]
+},
+"Faixa_degrauzinho": {
+"grupo": "Moveis e objetos",
+"min": [
+4.96,
+0.62,
+0.121
+],
+"max": [
+5.02,
+3.49,
+0.124
+]
+},
+"Faixas_piso_A2": {
+"grupo": "Moveis e objetos",
+"min": [
+-3.99,
+2.43,
+-0.299
+],
+"max": [
+-0.16,
+3.93,
+-0.296
+]
+},
+"Gaveteiro_azul": {
+"grupo": "Estantes e prateleiras",
+"min": [
+3.65,
+3.51,
+0.0
+],
+"max": [
+4.57,
+3.942,
+1.95
+]
+},
+"Gaveteiro_azul_itens": {
+"grupo": "Itens",
+"min": [
+3.69,
+3.508,
+0.082
+],
+"max": [
+4.564,
+3.91,
+2.092
+]
+},
+"Grama_e_muro": {
+"grupo": "Externo",
+"min": [
+-16.0,
+12.0,
+-0.4
+],
+"max": [
+18.0,
+13.0,
+-0.38
+]
+},
+"Ilha_travamento": {
+"grupo": "Estantes e prateleiras",
+"min": [
+-3.85,
+1.39,
+2.06
+],
+"max": [
+-2.01,
+1.69,
+2.1
+]
+},
+"Interruptor": {
+"grupo": "Moveis e objetos",
+"min": [
+-5.05,
+3.34,
+0.9
+],
+"max": [
+-5.04,
+3.42,
+1.02
+]
+},
+"Interruptor.001": {
+"grupo": "Moveis e objetos",
+"min": [
+-0.16,
+1.04,
+0.9
+],
+"max": [
+-0.15,
+1.12,
+1.02
+]
+},
+"Itens_novos_A2": {
+"grupo": "Itens",
+"min": [
+-5.0,
+-0.015,
+-0.3
+],
+"max": [
+-0.15,
+1.41,
+2.08
+]
+},
+"Janela_A1": {
+"grupo": "Sala",
+"min": [
+0.26,
+3.94,
+0.9
+],
+"max": [
+3.78,
+4.14,
+2.25
+]
+},
+"Laje_Amb1_lado_janela": {
+"grupo": "Teto e viga",
+"min": [
+0.0,
+0.0,
+3.17
+],
+"max": [
+4.76,
+3.94,
+3.4
+]
+},
+"Laje_Amb1_lado_porta": {
+"grupo": "Teto e viga",
+"min": [
+4.96,
+0.0,
+3.09
+],
+"max": [
+9.8,
+3.94,
+3.32
+]
+},
+"Laje_Amb2": {
+"grupo": "Teto e viga",
+"min": [
+-5.05,
+-0.06,
+3.17
+],
+"max": [
+-0.15,
+3.94,
+3.4
+]
+},
+"Lixeira_A1": {
+"grupo": "Moveis e objetos",
+"min": [
+0.01,
+2.9,
+0.0
+],
+"max": [
+0.39,
+3.28,
+0.55
+]
+},
+"Mesa_1": {
+"grupo": "Moveis e objetos",
+"min": [
+1.0,
+0.02,
+0.0
+],
+"max": [
+2.1,
+0.62,
+0.99
+]
+},
+"Mesa_2": {
+"grupo": "Moveis e objetos",
+"min": [
+2.2,
+0.02,
+0.0
+],
+"max": [
+3.3,
+0.62,
+1.17
+]
+},
+"Mesa_3": {
+"grupo": "Moveis e objetos",
+"min": [
+3.4,
+0.02,
+0.0
+],
+"max": [
+4.5,
+0.62,
+1.0
+]
+},
+"Mesa_4": {
+"grupo": "Moveis e objetos",
+"min": [
+5.1,
+0.02,
+0.12
+],
+"max": [
+6.2,
+0.62,
+1.11
+]
+},
+"Mesa_5": {
+"grupo": "Moveis e objetos",
+"min": [
+6.3,
+0.02,
+0.12
+],
+"max": [
+7.4,
+0.62,
+1.29
+]
+},
+"Mesa_6": {
+"grupo": "Moveis e objetos",
+"min": [
+7.5,
+0.02,
+0.12
+],
+"max": [
+8.6,
+0.62,
+1.12
+]
+},
+"Nova_E1_fundos": {
+"grupo": "Estantes e prateleiras",
+"min": [
+-4.6,
+-0.062,
+-0.3
+],
+"max": [
+-3.68,
+0.34,
+1.45
+]
+},
+"Nova_E1_fundos_itens": {
+"grupo": "Itens",
+"min": [
+-4.51,
+-0.03,
+-0.218
+],
+"max": [
+-3.72,
+0.342,
+1.129
+]
+},
+"Nova_E2_fundos": {
+"grupo": "Estantes e prateleiras",
+"min": [
+-3.68,
+-0.062,
+-0.3
+],
+"max": [
+-2.76,
+0.34,
+1.45
+]
+},
+"Nova_E2_fundos_itens": {
+"grupo": "Itens",
+"min": [
+-3.59,
+-0.04,
+-0.218
+],
+"max": [
+-2.8,
+0.342,
+1.129
+]
+},
+"Nova_E3_fundos": {
+"grupo": "Estantes e prateleiras",
+"min": [
+-2.76,
+-0.062,
+-0.3
+],
+"max": [
+-1.84,
+0.34,
+1.45
+]
+},
+"Nova_E3_fundos_itens": {
+"grupo": "Itens",
+"min": [
+-2.67,
+-0.04,
+-0.218
+],
+"max": [
+-1.88,
+0.342,
+1.129
+]
+},
+"Nova_E4_fundos": {
+"grupo": "Estantes e prateleiras",
+"min": [
+-1.84,
+-0.062,
+-0.3
+],
+"max": [
+-0.92,
+0.34,
+1.45
+]
+},
+"Nova_E4_fundos_itens": {
+"grupo": "Itens",
+"min": [
+-1.84,
+-0.031,
+-0.218
+],
+"max": [
+-0.951,
+0.342,
+1.129
+]
+},
+"Nova_E5_frente_esq": {
+"grupo": "Estantes e prateleiras",
+"min": [
+-5.03,
+3.54,
+-0.3
+],
+"max": [
+-4.11,
+3.942,
+1.68
+]
+},
+"Nova_E5_frente_esq_itens": {
+"grupo": "Itens",
+"min": [
+-4.99,
+3.572,
+-0.218
+],
+"max": [
+-4.12,
+3.91,
+1.516
+]
+},
+"Nova_E6_frente_dir": {
+"grupo": "Estantes e prateleiras",
+"min": [
+-1.5,
+3.54,
+-0.3
+],
+"max": [
+-0.58,
+3.942,
+2.1
+]
+},
+"Nova_E6_frente_dir_itens": {
+"grupo": "Itens",
+"min": [
+-1.46,
+3.538,
+-0.218
+],
+"max": [
+-0.59,
+3.92,
+2.312
+]
+},
+"Nova_E7_leste": {
+"grupo": "Estantes e prateleiras",
+"min": [
+-0.55,
+2.84,
+-0.3
+],
+"max": [
+-0.148,
+3.76,
+2.1
+]
+},
+"Nova_E7_leste_itens": {
+"grupo": "Itens",
+"min": [
+-0.552,
+2.841,
+-0.218
+],
+"max": [
+-0.179,
+3.722,
+2.312
+]
+},
+"Nova_E8_oeste": {
+"grupo": "Estantes e prateleiras",
+"min": [
+-5.052,
+2.25,
+-0.3
+],
+"max": [
+-4.65,
+3.17,
+2.1
+]
+},
+"Nova_E8_oeste_itens": {
+"grupo": "Itens",
+"min": [
+-5.02,
+2.29,
+-0.218
+],
+"max": [
+-4.681,
+3.16,
+2.312
+]
+},
+"Nova_I1_ilha_fundos": {
+"grupo": "Estantes e prateleiras",
+"min": [
+-3.85,
+1.14,
+-0.3
+],
+"max": [
+-2.93,
+1.542,
+2.1
+]
+},
+"Nova_I1_ilha_fundos_itens": {
+"grupo": "Itens",
+"min": [
+-3.81,
+1.138,
+-0.218
+],
+"max": [
+-2.94,
+1.52,
+2.312
+]
+},
+"Nova_I2_ilha_fundos": {
+"grupo": "Estantes e prateleiras",
+"min": [
+-2.93,
+1.14,
+-0.3
+],
+"max": [
+-2.01,
+1.542,
+2.1
+]
+},
+"Nova_I2_ilha_fundos_itens": {
+"grupo": "Itens",
+"min": [
+-2.906,
+1.138,
+-0.218
+],
+"max": [
+-2.02,
+1.511,
+2.312
+]
+},
+"Nova_I3_ilha_frente": {
+"grupo": "Estantes e prateleiras",
+"min": [
+-3.85,
+1.538,
+-0.3
+],
+"max": [
+-2.93,
+1.94,
+2.1
+]
+},
+"Nova_I3_ilha_frente_itens": {
+"grupo": "Itens",
+"min": [
+-3.84,
+1.57,
+-0.218
+],
+"max": [
+-2.97,
+1.942,
+2.312
+]
+},
+"Nova_I4_ilha_frente": {
+"grupo": "Estantes e prateleiras",
+"min": [
+-2.93,
+1.538,
+-0.3
+],
+"max": [
+-2.01,
+1.94,
+2.1
+]
+},
+"Nova_I4_ilha_frente_itens": {
+"grupo": "Itens",
+"min": [
+-2.92,
+1.56,
+-0.218
+],
+"max": [
+-2.05,
+1.942,
+2.312
+]
+},
+"Nova_IA1_lado_mesas": {
+"grupo": "Estantes e prateleiras",
+"min": [
+1.1,
+1.7,
+0.0
+],
+"max": [
+2.02,
+2.002,
+1.5
+]
+},
+"Nova_IA1_lado_mesas_itens": {
+"grupo": "Itens",
+"min": [
+1.138,
+1.698,
+0.082
+],
+"max": [
+2.015,
+1.998,
+1.242
+]
+},
+"Nova_IA2_lado_mesas": {
+"grupo": "Estantes e prateleiras",
+"min": [
+2.02,
+1.7,
+0.0
+],
+"max": [
+2.94,
+2.002,
+1.5
+]
+},
+"Nova_IA2_lado_mesas_itens": {
+"grupo": "Itens",
+"min": [
+2.06,
+1.698,
+0.082
+],
+"max": [
+2.865,
+2.01,
+1.242
+]
+},
+"Nova_IA3_lado_mesas": {
+"grupo": "Estantes e prateleiras",
+"min": [
+2.94,
+1.7,
+0.0
+],
+"max": [
+3.86,
+2.002,
+1.5
+]
+},
+"Nova_IA3_lado_mesas_itens": {
+"grupo": "Itens",
+"min": [
+2.98,
+1.698,
+0.082
+],
+"max": [
+3.77,
+1.998,
+1.242
+]
+},
+"Nova_IA4_lado_balcao": {
+"grupo": "Estantes e prateleiras",
+"min": [
+1.1,
+1.998,
+0.0
+],
+"max": [
+2.02,
+2.3,
+1.5
+]
+},
+"Nova_IA4_lado_balcao_itens": {
+"grupo": "Itens",
+"min": [
+1.118,
+2.002,
+0.082
+],
+"max": [
+1.986,
+2.302,
+1.242
+]
+},
+"Nova_IA5_lado_balcao": {
+"grupo": "Estantes e prateleiras",
+"min": [
+2.02,
+1.998,
+0.0
+],
+"max": [
+2.94,
+2.3,
+1.5
+]
+},
+"Nova_IA5_lado_balcao_itens": {
+"grupo": "Itens",
+"min": [
+2.095,
+1.99,
+0.082
+],
+"max": [
+2.9,
+2.302,
+1.242
+]
+},
+"Nova_IA6_lado_balcao": {
+"grupo": "Estantes e prateleiras",
+"min": [
+2.94,
+1.998,
+0.0
+],
+"max": [
+3.86,
+2.3,
+1.5
+]
+},
+"Nova_IA6_lado_balcao_itens": {
+"grupo": "Itens",
+"min": [
+3.015,
+1.99,
+0.082
+],
+"max": [
+3.82,
+2.302,
+1.242
+]
+},
+"Nova_prateleira_alta_porta": {
+"grupo": "Estantes e prateleiras",
+"min": [
+-3.29,
+3.39,
+1.91
+],
+"max": [
+-1.65,
+3.94,
+2.295
+]
+},
+"Nova_prateleira_alta_porta_itens": {
+"grupo": "Itens",
+"min": [
+-3.23,
+3.427,
+2.295
+],
+"max": [
+-1.74,
+3.9,
+2.78
+]
+},
+"Nova_prateleira_parede_1": {
+"grupo": "Estantes e prateleiras",
+"min": [
+1.0,
+-0.0,
+1.39
+],
+"max": [
+2.75,
+0.55,
+2.325
+]
+},
+"Nova_prateleira_parede_1_itens": {
+"grupo": "Itens",
+"min": [
+1.19,
+0.04,
+1.775
+],
+"max": [
+2.69,
+0.513,
+2.85
+]
+},
+"Nova_prateleira_parede_2": {
+"grupo": "Estantes e prateleiras",
+"min": [
+2.75,
+-0.0,
+1.39
+],
+"max": [
+4.5,
+0.55,
+2.325
+]
+},
+"Nova_prateleira_parede_2_itens": {
+"grupo": "Itens",
+"min": [
+2.8,
+0.04,
+1.775
+],
+"max": [
+4.44,
+0.513,
+2.81
+]
+},
+"Novo_rack_carreteis": {
+"grupo": "Estantes e prateleiras",
+"min": [
+-0.9,
+-0.04,
+-0.3
+],
+"max": [
+-0.2,
+0.49,
+1.4
+]
+},
+"Parede_Divisa": {
+"grupo": "Sala",
+"min": [
+-0.15,
+-0.21,
+-0.35
+],
+"max": [
+0.0,
+4.09,
+3.42
+]
+},
+"Parede_Frente_A1": {
+"grupo": "Sala",
+"min": [
+-0.15,
+3.94,
+-0.35
+],
+"max": [
+9.95,
+4.09,
+3.42
+]
+},
+"Parede_Frente_A2": {
+"grupo": "Sala",
+"min": [
+-5.2,
+3.94,
+-0.35
+],
+"max": [
+-0.15,
+4.09,
+3.42
+]
+},
+"Parede_Fundos_A1": {
+"grupo": "Sala",
+"min": [
+-0.15,
+-0.15,
+-0.35
+],
+"max": [
+9.95,
+0.0,
+3.42
+]
+},
+"Parede_Fundos_A2": {
+"grupo": "Sala",
+"min": [
+-5.2,
+-0.21,
+-0.35
+],
+"max": [
+-0.15,
+-0.06,
+3.42
+]
+},
+"Parede_Leste_A1": {
+"grupo": "Sala",
+"min": [
+9.8,
+0.0,
+-0.35
+],
+"max": [
+9.95,
+3.94,
+3.42
+]
+},
+"Parede_Oeste_A2": {
+"grupo": "Sala",
+"min": [
+-5.2,
+-0.21,
+-0.35
+],
+"max": [
+-5.05,
+4.09,
+3.42
+]
+},
+"Pilares": {
+"grupo": "Sala",
+"min": [
+4.73,
+0.0,
+0.0
+],
+"max": [
+4.99,
+3.94,
+2.9
+]
+},
+"Piso_Amb1": {
+"grupo": "Sala",
+"min": [
+-0.15,
+0.0,
+-0.35
+],
+"max": [
+9.95,
+3.94,
+0.12
+]
+},
+"Piso_Amb2": {
+"grupo": "Sala",
+"min": [
+-5.05,
+-0.06,
+-0.35
+],
+"max": [
+-0.15,
+4.09,
+-0.15
+]
+},
+"Porta_grande_A2_folha1": {
+"grupo": "Sala",
+"min": [
+-3.391,
+4.107,
+-0.29
+],
+"max": [
+-3.29,
+4.867,
+1.79
+]
+},
+"Porta_grande_A2_folha2": {
+"grupo": "Sala",
+"min": [
+-1.77,
+4.107,
+-0.29
+],
+"max": [
+-1.669,
+4.867,
+1.79
+]
+},
+"Porta_madeira": {
+"grupo": "Sala",
+"min": [
+9.785,
+1.57,
+0.12
+],
+"max": [
+9.965,
+2.37,
+2.22
+]
+},
+"Porta_passagem": {
+"grupo": "Sala",
+"min": [
+-0.165,
+1.52,
+0.0
+],
+"max": [
+0.045,
+2.32,
+2.1
+]
+},
+"Prateleira_A2_alta_frente": {
+"grupo": "Estantes e prateleiras",
+"min": [
+-5.03,
+3.39,
+1.91
+],
+"max": [
+-3.29,
+3.94,
+2.295
+]
+},
+"Prateleira_A2_alta_frente_itens": {
+"grupo": "Itens",
+"min": [
+-4.98,
+3.425,
+2.295
+],
+"max": [
+-3.3,
+3.92,
+2.475
+]
+},
+"Prateleira_A2_alta_passagem": {
+"grupo": "Estantes e prateleiras",
+"min": [
+-0.7,
+-0.06,
+2.01
+],
+"max": [
+-0.15,
+1.74,
+2.395
+]
+},
+"Prateleira_A2_alta_passagem_itens": {
+"grupo": "Itens",
+"min": [
+-0.663,
+-0.03,
+2.395
+],
+"max": [
+-0.19,
+1.68,
+2.88
+]
+},
+"Prateleira_A2_fundos_1": {
+"grupo": "Estantes e prateleiras",
+"min": [
+-4.97,
+-0.06,
+1.49
+],
+"max": [
+-2.57,
+0.49,
+2.395
+]
+},
+"Prateleira_A2_fundos_1_itens": {
+"grupo": "Itens",
+"min": [
+-4.92,
+-0.02,
+1.875
+],
+"max": [
+-2.63,
+0.453,
+2.878
+]
+},
+"Prateleira_A2_fundos_2": {
+"grupo": "Estantes e prateleiras",
+"min": [
+-2.57,
+-0.06,
+1.49
+],
+"max": [
+-0.17,
+0.49,
+2.395
+]
+},
+"Prateleira_A2_fundos_2_itens": {
+"grupo": "Itens",
+"min": [
+-2.52,
+-0.02,
+1.875
+],
+"max": [
+-0.23,
+0.453,
+2.878
+]
+},
+"Prateleira_madeira_A1_180": {
+"grupo": "Estantes e prateleiras",
+"min": [
+7.45,
+-0.0,
+1.51
+],
+"max": [
+9.25,
+0.55,
+2.445
+]
+},
+"Prateleira_madeira_A1_180_itens": {
+"grupo": "Itens",
+"min": [
+7.63,
+0.04,
+1.895
+],
+"max": [
+9.19,
+0.513,
+2.87
+]
+},
+"Prateleira_madeira_A1_240": {
+"grupo": "Estantes e prateleiras",
+"min": [
+5.05,
+-0.0,
+1.51
+],
+"max": [
+7.45,
+0.55,
+2.445
+]
+},
+"Prateleira_madeira_A1_240_itens": {
+"grupo": "Itens",
+"min": [
+5.18,
+0.04,
+1.895
+],
+"max": [
+7.39,
+0.513,
+2.93
+]
+},
+"Ventilador_parede_A1": {
+"grupo": "Moveis e objetos",
+"min": [
+0.3,
+3.38,
+2.24
+],
+"max": [
+0.94,
+3.94,
+2.88
+]
+},
+"Ventilador_parede_A2": {
+"grupo": "Moveis e objetos",
+"min": [
+-5.05,
+2.67,
+2.42
+],
+"max": [
+-4.49,
+3.31,
+3.06
+]
+},
+"Viga": {
+"grupo": "Teto e viga",
+"min": [
+4.76,
+0.0,
+2.9
+],
+"max": [
+4.96,
+3.94,
+3.42
+]
+}
+}
