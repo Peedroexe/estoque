@@ -14,17 +14,3 @@ Passeio virtual pelos dois ambientes do estoque de telecom, já com o layout nov
 | `index.html` | a página (Three.js, carregado do jsDelivr) |
 | `estoque.glb` | o modelo 3D exportado do Blender |
 | `piso_ambiente1.jpg`, `piso_ambiente2.jpg`, `laje_isopor.jpg` | texturas do piso e do teto |
-
-## Publicar no GitHub Pages
-
-1. Suba todos os arquivos desta pasta para a raiz de um repositório (ou para uma pasta dele).
-2. No repositório, abra Settings > Pages, escolha "Deploy from a branch", o branch `main` e a pasta `/ (root)`.
-3. Depois de 1 ou 2 minutos, o passeio fica em `https://<seu-usuario>.github.io/<repositorio>/`.
-
-Abrir o `index.html` com dois cliques não carrega o modelo, porque o navegador bloqueia a leitura de arquivos locais. Para testar no computador, rode um servidor na pasta:
-
-```
-python -m http.server 8000
-```
-
-e abra `http://localhost:8000`.
