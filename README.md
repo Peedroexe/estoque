@@ -1,16 +1,9 @@
-# Passeio 3D do estoque
+# Estoque: passeio 3D
 
-Passeio virtual pelos dois ambientes do estoque de telecom, já com o layout novo.
+- `index.html`: passeio 3D (tour guiado, etiquetas, modo livre). Precisa de `estoque.glb` e das três `luz_*.jpg` na mesma pasta.
+- `relatorio/`: relatório completo, com as NRs, na página e em PDF
+- `ambiente1/`: planta e detalhes do Ambiente 1
+- `video/`: vídeo do passeio
 
-- Tour guiado com 8 paradas: Anterior, Tocar/Pausar e Próximo (ou as setas do teclado)
-- Etiquetas com linha-guia em cada mudança, e o botão "Mostrar todas as etiquetas"
-- Modo livre: arraste para girar, role para zoom, botão direito para mover, W A S D para andar
-- Atalhos para Ambiente 1, Ambiente 2 e Visão aérea
-
-## Arquivos
-
-| Arquivo | O que é |
-|---|---|
-| `index.html` | a página (Three.js, carregado do jsDelivr) |
-| `estoque.glb` | o modelo 3D exportado do Blender |
-| `piso_ambiente1.jpg`, `piso_ambiente2.jpg`, `laje_isopor.jpg` | texturas do piso e do teto |
+Para atualizar: suba tudo para a raiz do repositório, por cima dos arquivos antigos. O GitHub Pages publica em 1 ou 2 minutos.
+Os arquivos `piso_ambiente1.jpg`, `piso_ambiente2.jpg` e `laje_isopor.jpg` da versão antiga não são mais usados.
